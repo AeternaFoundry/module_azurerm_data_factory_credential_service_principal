@@ -16,5 +16,15 @@ resource "azurerm_data_factory_credential_service_principal" "data_factory_crede
       secret_version      = service_principal_key.value.secret_version
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
